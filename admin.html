@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Admin - ACT SHS</title><link rel="stylesheet" href="style.css">
+</head>
+<body onload="window.initAdmin()">
+    <div class="container">
+        <div class="header">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div class="logo-wrapper" style="width:45px; height:45px;"><img src="SLS.png" class="logo" style="width:30px;"></div>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div>
+                <button onclick="window.generateReport()" class="report-btn">Print Report Summary</button>
+                <button onclick="window.logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <div class="summary-container">
+            <div class="summary-box"><span>Total Collection</span><h2 id="totalVal">₱0</h2></div>
+            <div class="summary-box blue"><span>Total Records</span><h2 id="countVal">0</h2></div>
+        </div>
+
+        <div class="admin-card">
+            <h3>New Payment Entry</h3>
+            <div class="form-grid">
+                <input id="studentID" placeholder="Student ID">
+                <input id="name" placeholder="Full Name">
+                <select id="strand">
+                    <option>STEM</option><option>ABM</option><option>HUMSS</option><option>GAS</option>
+                    <option>TVL-ICT (CA/CP)</option><option>TVL-ICT (CS)</option><option>TVL-HE</option><option>AD</option>
+                </select>
+                <input id="section" placeholder="Section">
+                <input id="eventType" placeholder="Fee Type">
+                <input id="amount" type="number" placeholder="Amount (₱)">
+            </div>
+            <button id="saveBtn" onclick="window.savePayment()" class="submit-btn" style="margin-top:15px; width:100%;">Save Payment Record</button>
+            <button id="cancelBtn" onclick="window.resetForm()" class="cancel-btn" style="display:none; margin-top:10px; width:100%;">Cancel Edit</button>
+        </div>
+
+        <div style="display:flex; gap:10px; margin: 20px 0;">
+            <input id="searchBox" placeholder="Search by name or ID..." oninput="window.initAdmin()" style="flex:2; padding:10px;">
+            <input id="dateFilter" type="date" onchange="window.initAdmin()" style="flex:1; padding:10px;">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Date</th><th>ID</th><th>Name</th><th>Strand</th><th>Amount</th><th>Actions</th></tr></thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

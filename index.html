@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SLS Login</title>
+    <link rel="icon" type="image/png" href="SLS.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center-body">
+    <div class="login-box">
+        <div class="logo-wrapper"><img src="SLS.png" class="logo"></div>
+        <h2>SLS Portal Login</h2>
+        <input id="username" placeholder="Username (e.g. STEM)" style="display:block; width:100%; margin-bottom:10px; padding:10px;">
+        <input id="password" type="password" placeholder="Password" style="display:block; width:100%; margin-bottom:10px; padding:10px;">
+        <button onclick="window.login()" class="submit-btn" style="width:100%;">Enter Dashboard</button>
+        <p id="msg" style="color:red; text-align:center; margin-top:10px;"></p>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

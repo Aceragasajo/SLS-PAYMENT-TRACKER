@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal - ACT SHS</title>
+    <link rel="icon" type="image/png" href="SLS.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="window.initStudent()">
+    <div class="container">
+        <div class="header">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div class="logo-wrapper" style="width:45px; height:45px;"><img src="SLS.png" class="logo" style="width:30px;"></div>
+                <h2 id="strandTitle">Student Portal</h2>
+            </div>
+            <button onclick="window.logout()" class="logout-btn">Logout</button>
+        </div>
+
+        <div class="summary-container">
+            <div class="summary-box"><span>Filtered Total</span><h2 id="totalVal">₱0</h2></div>
+            <div class="summary-box blue"><span>Records Found</span><h2 id="countVal">0</h2></div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-bottom:15px;">
+            <input id="searchBox" placeholder="Search your ID or name..." oninput="window.initStudent()" style="flex:2; padding:12px; border-radius:8px; border:1px solid #ddd;">
+            <input id="dateFilter" type="date" onchange="window.initStudent()" style="flex:1; padding:10px; border-radius:8px; border:1px solid #ddd;">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Date Paid</th><th>ID</th><th>Name</th><th>Section</th><th>Fee</th><th>Amount</th></tr></thead>
+                <tbody id="studentTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
